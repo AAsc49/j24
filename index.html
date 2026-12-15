@@ -36,30 +36,28 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(min-width:700px){.grille{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
 .case{position:relative;aspect-ratio:1/1.12;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fond{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--glace2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(11,30,51,.25)}
+.fond{position:absolute;inset:16% 20% 8%;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--glace2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(11,30,51,.25)}
 .fond svg{width:52%;opacity:.9}
-.porte{position:absolute;inset:0;border-radius:14px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .3s;
-  background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--c,#3a86d4);border:3px solid #fff;
-  box-shadow:0 8px 18px rgba(11,30,51,.3);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;overflow:hidden}
-.porte::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-2px;height:26%;background:#fff;opacity:.9;
-  clip-path:polygon(0 60%,12% 30%,22% 55%,35% 15%,48% 50%,60% 25%,74% 55%,86% 20%,100% 50%,100% 100%,0 100%)}
-.case.gros .porte{--c:#d7263d;background-image:linear-gradient(90deg,transparent 44%,rgba(255,255,255,.85) 44%,rgba(255,255,255,.85) 56%,transparent 56%),linear-gradient(155deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%)}
-.case.gros .porte::after{display:none}
-.flocon{position:absolute;top:6px;left:7px;width:15px;opacity:.85}
-.num{position:relative;z-index:1;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.7rem,7vw,2.6rem);color:#fff;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.25);margin-bottom:14%}
+.porte{position:absolute;inset:0;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),filter .3s;
+  background:url("porte-autre.webp") center bottom/contain no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;filter:drop-shadow(0 6px 8px rgba(11,30,51,.35))}
+.case.t-media .porte{background-image:url("porte-media.webp")}
+.case.t-surprise .porte{background-image:url("porte-surprise.webp")}
+.flocon{display:none}
+.num{position:relative;z-index:2;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.7rem,7vw,2.6rem);color:#fff;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.25);margin-top:22%;text-shadow:0 0 3px #0b1e33,0 2px 8px rgba(11,30,51,.8)}
 .poignee{display:none;position:absolute;right:9px;top:46%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.mini{position:relative;z-index:1;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d7263d;background:#fff;border-radius:99px;padding:2px 7px;margin-top:-10%}
-.cadenas{position:absolute;top:7px;right:7px;width:14px;opacity:.8}
-.case.ouverte .porte{transform:rotateY(-108deg);box-shadow:-8px 6px 14px rgba(0,0,0,.4)}
+.mini{position:relative;z-index:2;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d7263d;background:#fff;border-radius:99px;padding:2px 7px;margin-top:-10%}
+.cadenas{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:13px;z-index:2;display:none}
+.case.ouverte .porte{transform:rotateY(-108deg)}
+.case:not(.ouverte) .fond{visibility:hidden}
 .indice{position:absolute;inset:0;background:var(--bleu);display:flex;align-items:center;justify-content:center}
 .indice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:apparait .5s both}
 .indice span{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font-size:.62rem;line-height:1.15;color:#fff;text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.8))}
 .indice i{position:absolute;top:4px;left:6px;font:800 .95rem Montserrat,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);font-style:normal}
 @keyframes apparait{from{opacity:0}}
 .case.dispo .porte{animation:appel 2.2s ease-in-out infinite}
-@keyframes appel{0%,100%{box-shadow:0 8px 18px rgba(11,30,51,.3),0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 8px 18px rgba(11,30,51,.3),0 0 24px 6px rgba(255,230,120,.95)}}
-.case.verrou .porte{filter:saturate(.85)}
+@keyframes appel{0%,100%{filter:drop-shadow(0 6px 8px rgba(11,30,51,.35))}50%{filter:drop-shadow(0 0 14px rgba(255,214,80,1))}}
+.case.verrou .porte{filter:drop-shadow(0 6px 8px rgba(11,30,51,.35)) saturate(.9)}
 .case.secoue{animation:secoue .45s}
 @keyframes secoue{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
@@ -219,7 +217,9 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 <script>
 'use strict';
 /* ====== Réglages fixes ====== */
-const COULEURS=['#18a7b5','#3a86d4','#f28c28','#7b61c9','#2f9e6e','#e0a100','#d6457a','#1f6fb2'];
+const TYPES={surprise:'#d7263d',media:'#1f4e7a',autre:'#4a90c8'};
+const typeCase=d=>d.gros?'surprise':(d.media||d.carrousel)?'media':'autre';
+const svgPlay='<svg class="flocon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1f4e7a"/><polygon points="10,7.5 17,12 10,16.5" fill="#fff"/></svg>';
 const ORDRE=[9,17,3,22,12,6,19,1,14,24,8,11,4,20,15,2,23,10,16,5,21,13,7,18]; // disposition mélangée
 const MOIS=0;                 // janvier
 const NOM_MOIS='janvier';
@@ -309,8 +309,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const paragraphes=s=>String(s||'').split(/\r?\n+/).map(l=>l.trim()).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join('');
 const lienSur=u=>/^https?:\/\//i.test(u||'')?u:'';
 const svgMont=c=>`<svg viewBox="0 0 100 75"><polygon fill="${c}" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/></svg>`;
-const svgFlocon=`<svg class="flocon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>`;
-const svgCadenas=`<svg class="cadenas" viewBox="0 0 24 24" fill="none" stroke="#dff1fb" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+const svgFlocon=`<svg class="flocon" viewBox="0 0 24 24" fill="none" stroke="#1f4e7a" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>`;
+const svgCadenas=`<svg class="cadenas" viewBox="0 0 24 24" fill="none" stroke="#1f4e7a" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const htmlCode=c=>c?`<div class="code"><small>Ton code</small><b>${esc(c)}</b><button class="btn petit" data-copier="${esc(c)}">Copier</button></div>`:'';
 const htmlLien=(u,b)=>lienSur(u)?`<a class="btn bleu" href="${esc(lienSur(u))}" target="_blank" rel="noopener">${esc(b||'Ouvrir')}</a>`:'';
 const htmlBon=b=>b?`<div class="bon"><small>Bon d'achat</small><b>${esc(b.montant||'')}</b><div>${esc(b.enseigne||'')}</div>${b.validite?`<div>Valable jusqu'au ${esc(b.validite)}</div>`:''}${b.usage?`<div>${esc(b.usage)}</div>`:''}</div>`:'';
@@ -434,12 +434,12 @@ function dessiner(){
   btnIndices.classList.toggle('on',INDICES);
   btnIndices.textContent=INDICES?'Masquer les images':'Revoir les cases ouvertes';
   ORDRE.forEach((n,i)=>{
-    const coul=COULEURS[(i*3)%COULEURS.length], d=DONNEES.jours[n]||{}, etat=n<=jour?((vues.has(n)||(INDICES&&n<jour))?'ouverte':'dispo'):'verrou';
+    const d=DONNEES.jours[n]||{}, coul=TYPES[typeCase(d)], etat=n<=jour?((vues.has(n)||(INDICES&&n<jour))?'ouverte':'dispo'):'verrou';
     const el=document.createElement('div');
-    el.className=`case ${etat}${d.gros?' gros':''}`;
+    el.className=`case ${etat}${d.gros?' gros':''} t-${typeCase(d)}`;
     el.style.setProperty('--c',coul);
     el.innerHTML=`<div class="fond">${svgMont(d.gros?'#d7263d':coul)}</div>
-      <div class="porte">${d.gros?'':svgFlocon}<span class="num">${n}</span>${d.gros?'<span class="mini">surprise</span>':''}
+      <div class="porte"><span class="num">${n}</span>${d.gros?'<span class="mini">surprise</span>':''}
       <span class="poignee"></span>${etat==='verrou'?svgCadenas:''}</div>`;
     if(INDICES&&etat==='ouverte'&&n<jour){
       const f=el.querySelector('.fond'), src=apercu(d);
