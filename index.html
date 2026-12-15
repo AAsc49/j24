@@ -17,37 +17,40 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{font-family:Inter,system-ui,sans-serif;color:var(--neige);
-  background:radial-gradient(ellipse at 50% -10%,#2d5f8f 0%,var(--bleu) 45%,var(--nuit) 100%) fixed;overflow-x:hidden}
+  background:#cfe6f6 url("fond.jpg") center bottom/cover fixed;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 40%);pointer-events:none;z-index:0}
 #neige{position:fixed;inset:0;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 120px;overflow:hidden}
 [hidden]{display:none!important}
 .titreF{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:.01em}
 
 header{text-align:center;margin-bottom:26px}
-.logo{width:64px;height:48px;margin:0 auto 6px;filter:drop-shadow(0 0 10px rgba(159,211,240,.5))}
-h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5vw,3rem);color:var(--glace2);line-height:1.05;user-select:none;-webkit-user-select:none}
-.sous{font-size:1rem;color:var(--neige);opacity:.8;margin-top:6px}
-.compte{display:inline-block;margin-top:14px;padding:6px 16px;border:1px solid rgba(159,211,240,.5);border-radius:99px;font-size:.85rem;color:var(--glace2);background:rgba(0,0,0,.18)}
-.btnIndices{margin-top:10px;padding:7px 16px;border-radius:99px;border:1px solid var(--glace);background:transparent;color:var(--glace2);font:600 .82rem Inter,sans-serif;cursor:pointer}
-.btnIndices.on{background:var(--glace);color:var(--nuit)}
+.logo{width:64px;height:48px;margin:0 auto 6px;filter:drop-shadow(0 2px 6px rgba(11,30,51,.35))}
+h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5vw,3rem);color:var(--bleu);text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.9);line-height:1.05;user-select:none;-webkit-user-select:none}
+.sous{font-size:1rem;color:var(--bleu);font-weight:600;margin-top:6px;text-shadow:0 0 10px #fff}
+.compte{display:inline-block;margin-top:14px;padding:6px 16px;border:0;border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;background:rgba(11,30,51,.7)}
+.btnIndices{margin-top:10px;padding:7px 16px;border-radius:99px;border:2px solid var(--bleu);background:rgba(255,255,255,.8);color:var(--bleu);font:600 .82rem Inter,sans-serif;cursor:pointer}
+.btnIndices.on{background:var(--bleu);color:#fff}
 
 /* Grille */
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(min-width:700px){.grille{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
 .case{position:relative;aspect-ratio:1/1.12;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fond{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,var(--glace2),var(--glace));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 18px rgba(0,0,0,.3)}
+.fond{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--glace2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(11,30,51,.25)}
 .fond svg{width:52%;opacity:.9}
-.porte{position:absolute;inset:0;border-radius:10px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .3s;
-  background:var(--bleu2);border:2px solid var(--glace);
-  box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 4px var(--bleu2),inset 0 0 0 5px rgba(159,211,240,.5);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;
-  background-image:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.6px);background-size:14px 14px}
-.case:nth-child(even) .porte{background-color:var(--bleu3);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 4px var(--bleu3),inset 0 0 0 5px rgba(159,211,240,.5)}
-.case.gros .porte{background-color:var(--rouge);box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 0 0 4px var(--rouge),inset 0 0 0 5px rgba(159,211,240,.5)}
-.num{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.6rem,6.5vw,2.4rem);color:var(--neige);line-height:1;text-shadow:0 2px 6px rgba(0,0,0,.4)}
-.poignee{position:absolute;right:9px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--glace)}
-.mini{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--glace2);margin-top:4px;opacity:.95}
-.cadenas{position:absolute;top:7px;right:7px;width:14px;opacity:.55}
+.porte{position:absolute;inset:0;border-radius:14px;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),box-shadow .3s;
+  background:linear-gradient(155deg,rgba(255,255,255,.28),rgba(255,255,255,0) 55%),var(--c,#3a86d4);border:3px solid #fff;
+  box-shadow:0 8px 18px rgba(11,30,51,.3);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;overflow:hidden}
+.porte::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-2px;height:26%;background:#fff;opacity:.9;
+  clip-path:polygon(0 60%,12% 30%,22% 55%,35% 15%,48% 50%,60% 25%,74% 55%,86% 20%,100% 50%,100% 100%,0 100%)}
+.case.gros .porte{--c:#d7263d;background-image:linear-gradient(90deg,transparent 44%,rgba(255,255,255,.85) 44%,rgba(255,255,255,.85) 56%,transparent 56%),linear-gradient(155deg,rgba(255,255,255,.25),rgba(255,255,255,0) 55%)}
+.case.gros .porte::after{display:none}
+.flocon{position:absolute;top:6px;left:7px;width:15px;opacity:.85}
+.num{position:relative;z-index:1;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.7rem,7vw,2.6rem);color:#fff;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.25);margin-bottom:14%}
+.poignee{display:none;position:absolute;right:9px;top:46%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.mini{position:relative;z-index:1;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d7263d;background:#fff;border-radius:99px;padding:2px 7px;margin-top:-10%}
+.cadenas{position:absolute;top:7px;right:7px;width:14px;opacity:.8}
 .case.ouverte .porte{transform:rotateY(-108deg);box-shadow:-8px 6px 14px rgba(0,0,0,.4)}
 .indice{position:absolute;inset:0;background:var(--bleu);display:flex;align-items:center;justify-content:center}
 .indice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:apparait .5s both}
@@ -55,24 +58,24 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 .indice i{position:absolute;top:4px;left:6px;font:800 .95rem Montserrat,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.8);font-style:normal}
 @keyframes apparait{from{opacity:0}}
 .case.dispo .porte{animation:appel 2.2s ease-in-out infinite}
-@keyframes appel{0%,100%{box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 0 0 rgba(159,211,240,0)}50%{box-shadow:0 6px 14px rgba(0,0,0,.35),0 0 22px 4px rgba(159,211,240,.8)}}
-.case.verrou .porte{filter:saturate(.7) brightness(.85)}
+@keyframes appel{0%,100%{box-shadow:0 8px 18px rgba(11,30,51,.3),0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 8px 18px rgba(11,30,51,.3),0 0 24px 6px rgba(255,230,120,.95)}}
+.case.verrou .porte{filter:saturate(.85)}
 .case.secoue{animation:secoue .45s}
 @keyframes secoue{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 
 /* Mode saisie */
 .adm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(min-width:700px){.adm{grid-template-columns:repeat(6,minmax(0,1fr))}}
-.tuile{border-radius:12px;padding:10px 6px 8px;text-align:center;background:rgba(255,255,255,.08);border:1.5px solid rgba(159,211,240,.35)}
+.tuile{border-radius:12px;padding:10px 6px 8px;text-align:center;background:rgba(11,30,51,.78);border:1.5px solid rgba(159,211,240,.35)}
 .tuile button.n{all:unset;cursor:pointer;display:block;width:100%;font:800 1.7rem Montserrat,sans-serif;color:var(--neige);line-height:1.1}
 .tuile .j{font-size:.68rem;opacity:.75;text-transform:uppercase;letter-spacing:.05em}
 .tuile .etat{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:99px;font-size:.66rem;font-weight:600;background:rgba(255,255,255,.12)}
-.tuile.pleine{border-color:var(--glace);background:rgba(159,211,240,.18)}
+.tuile.pleine{border-color:var(--glace);background:rgba(31,78,122,.92)}
 .tuile.pleine .etat{background:var(--glace);color:var(--nuit)}
-.tuile.ferme{opacity:.38}
+.tuile.ferme{opacity:.5}
 .tuile.ferme button.n{cursor:not-allowed}
 .tuile a.ap{display:block;margin-top:6px;font-size:.72rem;color:var(--glace2)}
-.aide{background:rgba(0,0,0,.25);border:1px solid rgba(159,211,240,.35);border-radius:12px;padding:12px 14px;font-size:.88rem;line-height:1.45;margin-bottom:16px}
+.aide{background:rgba(11,30,51,.8);border:1px solid rgba(159,211,240,.35);border-radius:12px;padding:12px 14px;font-size:.88rem;line-height:1.45;margin-bottom:16px}
 
 /* Fiche */
 .voile{position:fixed;inset:0;background:rgba(4,12,22,.72);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:10}
@@ -190,7 +193,7 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 
 <div class="wrap" id="appli" hidden>
   <header>
-    <svg class="logo" viewBox="0 0 100 75"><polygon fill="#9fd3f0" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
+    <svg class="logo" viewBox="0 0 100 75"><polygon fill="#1f4e7a" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
     <h1 id="titre">Calendrier de janvier</h1>
     <div class="sous" id="sous">Une case s'ouvre chaque jour à minuit</div>
     <div class="compte" id="compte"></div>
@@ -216,6 +219,7 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 <script>
 'use strict';
 /* ====== Réglages fixes ====== */
+const COULEURS=['#18a7b5','#3a86d4','#f28c28','#7b61c9','#2f9e6e','#e0a100','#d6457a','#1f6fb2'];
 const ORDRE=[9,17,3,22,12,6,19,1,14,24,8,11,4,20,15,2,23,10,16,5,21,13,7,18]; // disposition mélangée
 const MOIS=0;                 // janvier
 const NOM_MOIS='janvier';
@@ -305,6 +309,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const paragraphes=s=>String(s||'').split(/\r?\n+/).map(l=>l.trim()).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join('');
 const lienSur=u=>/^https?:\/\//i.test(u||'')?u:'';
 const svgMont=c=>`<svg viewBox="0 0 100 75"><polygon fill="${c}" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/></svg>`;
+const svgFlocon=`<svg class="flocon" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>`;
 const svgCadenas=`<svg class="cadenas" viewBox="0 0 24 24" fill="none" stroke="#dff1fb" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const htmlCode=c=>c?`<div class="code"><small>Ton code</small><b>${esc(c)}</b><button class="btn petit" data-copier="${esc(c)}">Copier</button></div>`:'';
 const htmlLien=(u,b)=>lienSur(u)?`<a class="btn bleu" href="${esc(lienSur(u))}" target="_blank" rel="noopener">${esc(b||'Ouvrir')}</a>`:'';
@@ -428,12 +433,13 @@ function dessiner(){
   btnIndices.hidden=!passees.length; if(!passees.length) INDICES=false;
   btnIndices.classList.toggle('on',INDICES);
   btnIndices.textContent=INDICES?'Masquer les images':'Revoir les cases ouvertes';
-  ORDRE.forEach(n=>{
-    const d=DONNEES.jours[n]||{}, etat=n<=jour?((vues.has(n)||(INDICES&&n<jour))?'ouverte':'dispo'):'verrou';
+  ORDRE.forEach((n,i)=>{
+    const coul=COULEURS[(i*3)%COULEURS.length], d=DONNEES.jours[n]||{}, etat=n<=jour?((vues.has(n)||(INDICES&&n<jour))?'ouverte':'dispo'):'verrou';
     const el=document.createElement('div');
     el.className=`case ${etat}${d.gros?' gros':''}`;
-    el.innerHTML=`<div class="fond">${svgMont(d.gros?'#d0453b':'#1f4e7a')}</div>
-      <div class="porte"><span class="num">${n}</span>${d.gros?'<span class="mini">surprise</span>':''}
+    el.style.setProperty('--c',coul);
+    el.innerHTML=`<div class="fond">${svgMont(d.gros?'#d7263d':coul)}</div>
+      <div class="porte">${d.gros?'':svgFlocon}<span class="num">${n}</span>${d.gros?'<span class="mini">surprise</span>':''}
       <span class="poignee"></span>${etat==='verrou'?svgCadenas:''}</div>`;
     if(INDICES&&etat==='ouverte'&&n<jour){
       const f=el.querySelector('.fond'), src=apercu(d);
@@ -582,7 +588,7 @@ const memorise=lire('mdp',null); if(memorise) entrer(memorise,true);
 /* ====== Neige ====== */
 const cv=document.getElementById('neige'),cx=cv.getContext('2d');let fl=[];
 function taille(){cv.width=innerWidth;cv.height=innerHeight;fl=Array.from({length:Math.min(140,innerWidth/7)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.4+.6,v:Math.random()*.7+.3,o:Math.random()*Math.PI*2}))}
-function anim(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.8)';
+function anim(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.95)';cx.shadowColor='rgba(40,90,140,.55)';cx.shadowBlur=3;
   fl.forEach(f=>{f.y+=f.v;f.o+=.01;f.x+=Math.sin(f.o)*.3;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}
   cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()});requestAnimationFrame(anim)}
 addEventListener('resize',taille);taille();anim();
