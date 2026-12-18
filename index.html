@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1e33">
-<title>Anniv' de Guillaume !</title>
+<title>La vie ne se compte pas en années, mais en instants précieux.</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon fill='%239fd3f0' points='0,90 38,22 55,48 70,12 100,90'/%3E%3Cpolygon fill='%23fff' points='70,12 61,30 70,26 79,31'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -29,6 +29,7 @@ header{text-align:center;margin-bottom:26px}
 h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5vw,3rem);color:var(--bleu);text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.9);line-height:1.05;user-select:none;-webkit-user-select:none}
 .sous{font-size:1rem;color:var(--bleu);font-weight:600;margin-top:6px;text-shadow:0 0 10px #fff}
 .fete{display:table;margin:6px auto 12px;background:rgba(215,38,61,.85)}
+.citation{font-size:1.45rem!important;line-height:1.2;max-width:340px;margin-left:auto!important;margin-right:auto!important;text-wrap:balance}
 /* Horloge à bascule */
 .horloge{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 12px}
 .horloge[hidden],.fete[hidden]{display:none}
@@ -203,7 +204,7 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
   <form class="boite" id="formMdp" autocomplete="off">
     <div class="horloge" id="horlogeAccueil" hidden role="timer" aria-live="polite"><div class="cartes"></div><small></small></div><div class="compte fete" id="feteAccueil" hidden></div>
     <svg class="logo" viewBox="0 0 100 75"><polygon fill="#9fd3f0" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
-    <h2>Anniv' de Guillaume !</h2>
+    <h2 class="citation">La vie ne se compte pas en années, mais en instants précieux.</h2>
     <p>Un mot que toi seul connais ouvre le calendrier.</p>
     <input id="mdp" type="password" placeholder="Le mot secret" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
     <button class="btn clair" type="submit" id="btnEntrer">Entrer</button>
@@ -216,7 +217,7 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
   <header>
     <div class="horloge" id="horloge" hidden role="timer" aria-live="polite"><div class="cartes"></div><small></small></div><div class="compte fete" id="fete" hidden></div>
     <svg class="logo" viewBox="0 0 100 75"><polygon fill="#1f4e7a" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
-    <h1 id="titre">Anniv' de Guillaume !</h1>
+    <h1 id="titre" class="citation">La vie ne se compte pas en années, mais en instants précieux.</h1>
     <div class="sous" id="sous">Une case s'ouvre chaque jour à minuit</div>
     <div class="compte" id="compte"></div>
     <div><button type="button" class="btnIndices" id="btnIndices" hidden>Revoir les cases ouvertes</button></div>
@@ -249,7 +250,7 @@ const MOIS=0;                 // janvier
 const NOM_MOIS='janvier';
 const JS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 const PREFIXE='jan-';
-const TITRE="Anniv' de Guillaume !";
+const TITRE="La vie ne se compte pas en années, mais en instants précieux.";
 const ANNIV={an:2027,mois:0,jour:25};   // date de l'anniversaire (décompte)
 const DELAI=3;                // jours minimum entre aujourd'hui et la case modifiable
 
