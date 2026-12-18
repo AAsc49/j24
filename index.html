@@ -134,6 +134,16 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 .btn.clair{background:var(--glace);color:var(--nuit)}
 .btn.bleu{background:var(--bleu2);color:var(--neige);width:100%;margin-top:18px;text-align:center}
 .btn.leger{background:transparent;color:var(--bleu2);width:100%;margin-top:8px}
+.revele{perspective:600px;margin-top:18px}
+.revele button{width:100%;min-height:58px;border:0;border-radius:99px;font:800 1.15rem Montserrat,sans-serif;letter-spacing:.04em;cursor:pointer;background:var(--bleu2);color:var(--neige);transition:transform .6s,background .3s}
+.revele button.vu{background:#d7263d;color:#fff;font-size:1.5rem;letter-spacing:.12em;text-transform:uppercase;animation:revB .7s ease}
+@keyframes revB{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.roue{margin-top:18px;text-align:center}
+.roue .cadre{position:relative;width:min(300px,82vw);aspect-ratio:1;margin:0 auto}
+.roue canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.roue .fleche{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:14px solid transparent;border-top:26px solid #d7263d;border-bottom:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));z-index:2}
+.roue .res{margin-top:14px;font:800 1.2rem Montserrat,sans-serif;color:#d7263d;min-height:1.5em}
+@media (prefers-reduced-motion:reduce){.revele button.vu{animation:none}}
 .btn.petit{padding:6px 14px;font-size:.8rem;background:var(--bleu2);color:var(--neige)}
 
 /* Carrousel */
@@ -533,6 +543,8 @@ function ouvrirCase(n){
       ${d.media?`<div class="media" id="media"><button class="btn bleu" id="btnMedia">${d.media.type.startsWith('video')?'▶ Regarder':'▶ Écouter'}</button></div>`:''}
       ${d.carrousel?htmlCarrou(d.carrousel,d.portrait):''}
       ${d.quiz?'<div id="quiz"></div>':''}
+      ${d.roue?'<div class="roue" id="roue"></div>':''}
+      ${d.revele?`<div class="revele"><button type="button" id="btnRevele" aria-live="polite">${esc(d.revele.bouton||'Découvre')}</button></div>`:''}
       ${htmlCode(d.code)}
       ${htmlLien(d.lien,d.bouton)}
       <button class="btn leger" id="btnFermer">${ADMIN?'Retour au mode saisie':'Retour au calendrier'}</button>
@@ -548,10 +560,48 @@ function ouvrirCase(n){
   if(d.media) initMedia(d.media);
   if(d.carrousel) initCarrou(d.carrousel);
   if(d.quiz) initQuiz(d.quiz,n);
+  if(d.roue) initRoue(d.roue,n);
+  if(d.revele){const b=document.getElementById('btnRevele');b.onclick=()=>{if(b.classList.contains('vu'))return;b.classList.add('vu');setTimeout(()=>b.textContent=d.revele.mot||'',350)}}
   hydrater(carte);
 }
 function fermer(){document.querySelectorAll('#carte audio,#carte video').forEach(m=>m.pause());document.getElementById('voile').classList.remove('on')}
 document.getElementById('voile').onclick=e=>{if(e.target.id==='voile')fermer()};
+
+/* ====== Roue ====== */
+// roue:{choix:[...], resultat:index facultatif (sinon hasard), bouton:'Lancer la roue', message:'texte après le tirage'}
+function initRoue(R,n){
+  const zone=document.getElementById('roue'), C=R.choix||[], N=C.length; if(N<2) return;
+  zone.innerHTML=`<div class="cadre"><div class="fleche"></div><canvas width="600" height="600"></canvas></div><div class="res" id="roueRes"></div><button class="btn bleu" id="btnRoue">${esc(R.bouton||'Lancer la roue')}</button>`;
+  const cv=zone.querySelector('canvas'), cx=cv.getContext('2d'), res=document.getElementById('roueRes'), bt=document.getElementById('btnRoue');
+  const COUL=['#d7263d','#1f4e7a','#4a90c8','#f2a541','#2a9d8f','#7b4fa0','#e76f51','#3d5a80'];
+  const pas=2*Math.PI/N;
+  function dessine(a){
+    cx.clearRect(0,0,600,600); cx.save(); cx.translate(300,300); cx.rotate(a);
+    for(let i=0;i<N;i++){
+      cx.beginPath(); cx.moveTo(0,0); cx.arc(0,0,292,i*pas-Math.PI/2,(i+1)*pas-Math.PI/2); cx.closePath();
+      cx.fillStyle=COUL[i%COUL.length]; if(N%COUL.length===1&&i===N-1) cx.fillStyle=COUL[2]; cx.fill();
+      cx.strokeStyle='#fff'; cx.lineWidth=4; cx.stroke();
+      cx.save(); cx.rotate((i+.5)*pas-Math.PI/2); cx.textAlign='right'; cx.textBaseline='middle'; cx.fillStyle='#fff';
+      let t=String(C[i]), f=N>8?26:32; cx.font=`800 ${f}px Montserrat,sans-serif`;
+      while(cx.measureText(t).width>220&&f>16){f-=2;cx.font=`800 ${f}px Montserrat,sans-serif`}
+      cx.fillText(t,270,0); cx.restore();
+    }
+    cx.restore();
+    cx.beginPath(); cx.arc(300,300,34,0,7); cx.fillStyle='#fff'; cx.fill(); cx.lineWidth=6; cx.strokeStyle='#1f4e7a'; cx.stroke();
+  }
+  const angleDe=i=>-(i+.5)*pas;               // angle qui met le secteur i sous la flèche
+  const cle='roue'+n, deja=ADMIN?null:lire(cle,null);
+  function fini(i){res.textContent=C[i]+(R.message?' — '+R.message:''); bt.hidden=true}
+  if(deja!==null&&deja<N){dessine(angleDe(deja)); fini(deja); return}
+  dessine(0);
+  bt.onclick=()=>{
+    bt.disabled=true;
+    const i=Number.isInteger(R.resultat)&&R.resultat>=0&&R.resultat<N?R.resultat:Math.floor(Math.random()*N);
+    const jitter=(Math.random()-.5)*pas*.6, fin=angleDe(i)+jitter-2*Math.PI*6, duree=matchMedia('(prefers-reduced-motion:reduce)').matches?10:4200, t0=performance.now();
+    (function anim(t){const k=Math.min(1,(t-t0)/duree), e=1-Math.pow(1-k,4); dessine(fin*e);
+      if(k<1) requestAnimationFrame(anim); else {fini(i); if(!ADMIN) ecrire(cle,i)}})(t0);
+  };
+}
 
 /* ====== Carrousel ====== */
 function htmlCarrou(L,portrait){
