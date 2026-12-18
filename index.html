@@ -28,8 +28,28 @@ header{text-align:center;margin-bottom:26px}
 .logo{width:64px;height:48px;margin:0 auto 6px;filter:drop-shadow(0 2px 6px rgba(11,30,51,.35))}
 h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5vw,3rem);color:var(--bleu);text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.9);line-height:1.05;user-select:none;-webkit-user-select:none}
 .sous{font-size:1rem;color:var(--bleu);font-weight:600;margin-top:6px;text-shadow:0 0 10px #fff}
-.boite .compte{margin:0 0 16px}
-.decompte{margin-top:8px;background:rgba(215,38,61,.85)}
+.fete{display:table;margin:6px auto 12px;background:rgba(215,38,61,.85)}
+/* Horloge à bascule */
+.horloge{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 12px}
+.horloge[hidden],.fete[hidden]{display:none}
+.horloge:not([hidden])~.logo,.fete:not([hidden])~.logo{display:none}
+.cartes{display:flex;gap:6px;perspective:400px}
+.flipc{display:block;position:relative;width:54px;height:76px;border-radius:8px;background:#0b1e33;box-shadow:0 6px 16px rgba(0,0,0,.45);font:800 58px/76px Montserrat,sans-serif;color:#fff;text-align:center}
+.flipc>span{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden}
+.flipc>span>b{display:block;height:76px;font-weight:800}
+.flipc .h,.flipc .vh{top:0;border-radius:8px 8px 0 0;background:linear-gradient(#1f4e7a,#163a5c)}
+.flipc .b,.flipc .vb{bottom:0;border-radius:0 0 8px 8px;background:linear-gradient(#123150,#0b1e33)}
+.flipc .b>b,.flipc .vb>b{margin-top:-38px}
+.flipc::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.55);z-index:3}
+.flipc .vh{transform-origin:50% 100%;z-index:2}
+.flipc .vb{transform-origin:50% 0;z-index:2;transform:rotateX(90deg)}
+.flipc.bascule .vh{animation:volH .35s ease-in forwards}
+.flipc.bascule .vb{animation:volB .35s ease-out .35s forwards}
+@keyframes volH{to{transform:rotateX(-90deg)}}
+@keyframes volB{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.horloge small{font:700 .8rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--glace2);text-shadow:0 1px 6px rgba(0,0,0,.6)}
+header .horloge small{color:#1f4e7a;text-shadow:none}
+@media (prefers-reduced-motion:reduce){.flipc.bascule .vh,.flipc.bascule .vb{animation:none}.flipc .vh,.flipc .vb{display:none}}
 .compte{display:inline-block;margin-top:14px;padding:6px 16px;border:0;border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;background:rgba(11,30,51,.7)}
 .btnIndices{margin-top:10px;padding:7px 16px;border-radius:99px;border:2px solid var(--bleu);background:rgba(255,255,255,.8);color:var(--bleu);font:600 .82rem Inter,sans-serif;cursor:pointer}
 .btnIndices.on{background:var(--bleu);color:#fff}
@@ -181,9 +201,9 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 
 <div id="verrouGlobal">
   <form class="boite" id="formMdp" autocomplete="off">
+    <div class="horloge" id="horlogeAccueil" hidden role="timer" aria-live="polite"><div class="cartes"></div><small></small></div><div class="compte fete" id="feteAccueil" hidden></div>
     <svg class="logo" viewBox="0 0 100 75"><polygon fill="#9fd3f0" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
     <h2>Anniv' de Guillaume !</h2>
-    <div class="compte" id="decompteAccueil" hidden></div>
     <p>Un mot que toi seul connais ouvre le calendrier.</p>
     <input id="mdp" type="password" placeholder="Le mot secret" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
     <button class="btn clair" type="submit" id="btnEntrer">Entrer</button>
@@ -194,11 +214,11 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 
 <div class="wrap" id="appli" hidden>
   <header>
+    <div class="horloge" id="horloge" hidden role="timer" aria-live="polite"><div class="cartes"></div><small></small></div><div class="compte fete" id="fete" hidden></div>
     <svg class="logo" viewBox="0 0 100 75"><polygon fill="#1f4e7a" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
     <h1 id="titre">Anniv' de Guillaume !</h1>
     <div class="sous" id="sous">Une case s'ouvre chaque jour à minuit</div>
     <div class="compte" id="compte"></div>
-    <div><div class="compte decompte" id="decompte" hidden></div></div>
     <div><button type="button" class="btnIndices" id="btnIndices" hidden>Revoir les cases ouvertes</button></div>
   </header>
   <main id="grille"></main>
@@ -347,17 +367,31 @@ function joursAvant(n){                       // nombre de jours entre aujourd'h
   return Math.round((Date.UTC(DONNEES.annee,MOIS,n)-Date.UTC(p.year,p.month-1,p.day))/864e5);
 }
 
-function texteDecompte(){                     // jours entre aujourd'hui (Paris) et l'anniversaire
+function joursAnniv(){                        // jours entre aujourd'hui (Paris) et l'anniversaire
   const p=aujourdhui();
-  const n=Math.round((Date.UTC(ANNIV.an,ANNIV.mois,ANNIV.jour)-Date.UTC(p.year,p.month-1,p.day))/864e5);
-  if(n>1) return `J-${n} avant l'anniv' de Guillaume`;
-  if(n===1) return "J-1 : c'est demain, Guillaume !";
-  if(n===0) return "Joyeux anniversaire Guillaume ! 🎉";
-  return '';
+  return Math.round((Date.UTC(ANNIV.an,ANNIV.mois,ANNIV.jour)-Date.UTC(p.year,p.month-1,p.day))/864e5);
+}
+let dernierN=null;
+function carteHTML(ancien,nouveau){
+  return `<span class="flipc${ancien!==nouveau?' bascule':''}"><span class="h"><b>${nouveau}</b></span><span class="b"><b>${ancien}</b></span>`+
+    `<span class="vh"><b>${ancien}</b></span><span class="vb"><b>${nouveau}</b></span></span>`;
 }
 function majDecompte(){
-  const t=texteDecompte();
-  ['decompte','decompteAccueil'].forEach(id=>{const e=document.getElementById(id);if(!e)return;e.textContent=t;e.hidden=!t});
+  const n=joursAnniv();
+  if(n===dernierN) return;
+  const avant=dernierN===null?n+1:dernierN; dernierN=n;
+  [['horloge','fete'],['horlogeAccueil','feteAccueil']].forEach(([ih,ifl])=>{
+    const h=document.getElementById(ih), f=document.getElementById(ifl);
+    if(n>0){
+      const nv=String(n).padStart(2,'0'), av=String(Math.max(avant,0)).padStart(nv.length,'0').slice(-nv.length);
+      h.querySelector('.cartes').innerHTML=[...nv].map((c,i)=>carteHTML(av[i],c)).join('');
+      h.querySelector('small').textContent = n===1 ? "jour : c'est demain !" : "jours avant l'anniv'";
+      h.setAttribute('aria-label', n===1 ? "J-1 : c'est demain, Guillaume !" : `J-${n} avant l'anniv' de Guillaume`);
+      h.hidden=false; f.hidden=true;
+    } else {
+      h.hidden=true; f.textContent="Joyeux anniversaire Guillaume ! 🎉"; f.hidden=n!==0;
+    }
+  });
 }
 majDecompte(); setInterval(majDecompte,60000);
 
