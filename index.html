@@ -397,10 +397,10 @@ function majDecompte(){
       const nv=String(n).padStart(2,'0'), av=String(Math.max(avant,0)).padStart(nv.length,'0').slice(-nv.length);
       h.querySelector('.cartes').innerHTML=[...nv].map((c,i)=>carteHTML(av[i],c)).join('');
       h.querySelector('small').textContent = n===1 ? "jour : c'est demain !" : "jours avant l'anniv'";
-      h.setAttribute('aria-label', n===1 ? "J-1 : c'est demain, Guillaume !" : `J-${n} avant l'anniv' de Guillaume`);
+      h.setAttribute('aria-label', n===1 ? "J-1 : c'est demain !" : `J-${n} avant l'anniv'`);
       h.hidden=false; f.hidden=true;
     } else {
-      h.hidden=true; f.textContent="Joyeux anniversaire Guillaume ! 🎉"; f.hidden=n!==0;
+      h.hidden=true; f.textContent="Joyeux anniversaire ! 🎉"; f.hidden=n!==0;
     }
   });
 }
