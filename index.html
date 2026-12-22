@@ -143,6 +143,10 @@ header .horloge small{color:var(--bleu);text-shadow:none}
 .roue .fleche{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:14px solid transparent;border-top:26px solid #d7263d;border-bottom:0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));z-index:2}
 .roue .res{margin-top:14px;font:800 1.2rem Montserrat,sans-serif;color:#d7263d;min-height:1.5em}
 @media (prefers-reduced-motion:reduce){.revele button.vu{animation:none}}
+.jeuplein{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column}
+.jeubarre{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--bleu);color:#fff;font:700 .95rem Montserrat,sans-serif}
+.jeubarre button{border:0;border-radius:99px;padding:8px 14px;background:#fff;color:var(--bleu);font:700 .85rem Inter,sans-serif;cursor:pointer}
+.jeuplein iframe{flex:1;width:100%;border:0;background:#fff}
 .btn.petit{padding:6px 14px;font-size:.8rem;background:var(--bleu2);color:var(--neige)}
 
 /* Carrousel */
@@ -236,6 +240,7 @@ header .horloge small{color:var(--bleu);text-shadow:none}
 
 <div class="voile" id="voile"><div class="carte" id="carte"></div></div>
 <div class="toast" id="toast"></div>
+<div class="jeuplein" id="jeuplein" hidden><div class="jeubarre"><span id="jeutitre"></span><button type="button" id="jeufermer">Fermer ✕</button></div><iframe id="jeucadre" sandbox="allow-scripts allow-forms allow-modals allow-popups" referrerpolicy="no-referrer" title="Jeu"></iframe></div>
 
 <div class="barre" id="barreTest" hidden>
   <span>Test · simuler le</span>
@@ -559,6 +564,7 @@ function ouvrirCase(n){
       ${d.carrousel?htmlCarrou(d.carrousel,d.portrait):''}
       ${d.quiz?'<div id="quiz"></div>':''}
       ${d.roue?'<div class="roue" id="roue"></div>':''}
+      ${d.jeu?`<button class="btn bleu" id="btnJeu">${esc(d.jeu.bouton||'Joue ici')}</button>`:''}
       ${d.revele?`<div class="revele"><button type="button" id="btnRevele" aria-live="polite">${esc(d.revele.bouton||'Découvre')}</button></div>`:''}
       ${htmlCode(d.code)}
       ${htmlLien(d.lien,d.bouton)}
@@ -576,11 +582,29 @@ function ouvrirCase(n){
   if(d.carrousel) initCarrou(d.carrousel);
   if(d.quiz) initQuiz(d.quiz,n);
   if(d.roue) initRoue(d.roue,n);
+  if(d.jeu){const b=document.getElementById('btnJeu');b.onclick=()=>ouvrirJeu(d.jeu,d.titre,b); if(d.jeu.auto) ouvrirJeu(d.jeu,d.titre,b)}
   if(d.revele){const b=document.getElementById('btnRevele');b.onclick=()=>{if(b.classList.contains('vu'))return;b.classList.add('vu');setTimeout(()=>b.textContent=d.revele.mot||'',350)}}
   hydrater(carte);
 }
 function fermer(){document.querySelectorAll('#carte audio,#carte video').forEach(m=>m.pause());document.getElementById('voile').classList.remove('on')}
 document.getElementById('voile').onclick=e=>{if(e.target.id==='voile')fermer()};
+
+/* ====== Jeu HTML (fichier chiffré, affiché dans un cadre isolé : sans accès au site ni au code) ====== */
+async function ouvrirJeu(J,titre,b){
+  const lib=b.textContent; b.disabled=true; b.textContent='Chargement…';
+  try{
+    const r=await fetch(J.id); if(!r.ok) throw new Error(r.status);
+    const html=new TextDecoder().decode(await dechiffrer(await r.arrayBuffer()));
+    // Stockage en mémoire pour les jeux qui utilisent localStorage (interdit dans le cadre isolé)
+    const shim='<script>(function(){function M(){var d={};return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}'+
+      'try{window.localStorage.length}catch(e){try{Object.defineProperty(window,"localStorage",{value:M()});Object.defineProperty(window,"sessionStorage",{value:M()})}catch(x){}}})()<\/script>';
+    const f=document.getElementById('jeucadre'); f.srcdoc=/<head[^>]*>/i.test(html)?html.replace(/<head[^>]*>/i,m=>m+shim):shim+html;
+    document.getElementById('jeutitre').textContent=titre||'';
+    document.getElementById('jeuplein').hidden=false;
+  }catch(e){toast('Jeu indisponible : '+e.message,5000)}
+  b.disabled=false; b.textContent=lib;
+}
+document.getElementById('jeufermer').onclick=()=>{const f=document.getElementById('jeucadre');f.srcdoc='';document.getElementById('jeuplein').hidden=true};
 
 /* ====== Roue ====== */
 // roue:{choix:[...], resultat:index facultatif (sinon hasard), bouton:'Lancer la roue', message:'texte après le tirage'}
@@ -705,7 +729,10 @@ function demarrer(){
   setInterval(()=>{if(ADMIN) return; const j=jourCourant(); if(j!==dernier){dernier=j;dessiner()}},30000);
 }
 document.getElementById('formMdp').onsubmit=e=>{e.preventDefault();const m=document.getElementById('mdp').value;if(m.trim())entrer(m,false)};
-const memorise=lire('mdp',null); if(memorise) entrer(memorise,true);
+// Code dans le lien : …/j24/#c=CODE (la partie après # n'est jamais envoyée au serveur)
+const codeLien=(()=>{const m=/[#&]c=([^&]+)/.exec(location.hash);try{return m?decodeURIComponent(m[1]):null}catch(e){return null}})();
+const memorise=lire('mdp',null);
+if(codeLien){document.getElementById('mdp').value=codeLien; entrer(codeLien,false)} else if(memorise) entrer(memorise,true);
 
 /* ====== Neige ====== */
 const cv=document.getElementById('neige'),cx=cv.getContext('2d');let fl=[];
