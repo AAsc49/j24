@@ -104,10 +104,10 @@ header .horloge small{color:var(--bleu);text-shadow:none}
 .carte{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--neige);color:#1d2a36;border-radius:18px 18px 0 0;animation:monte .45s cubic-bezier(.2,.8,.2,1)}
 @media(min-width:700px){.carte{border-radius:18px}}
 @keyframes monte{from{transform:translateY(40px);opacity:0}}
-.bandeau{height:200px;position:relative;display:flex;align-items:flex-end;padding:18px 22px;color:var(--neige);background:linear-gradient(to top,rgba(4,14,28,.75),rgba(4,14,28,0) 70%),url("bandeau.jpg") center/cover,var(--bleu2)}
+.bandeau{height:200px;position:relative;display:flex;align-items:flex-end;padding:18px 22px;color:var(--neige);background:linear-gradient(to top,rgba(58,30,44,.75),rgba(58,30,44,0) 70%),url("bandeau.jpg") center/cover,var(--bleu2)}
 .bandeau:not(.gros):not(.img) svg.deco{display:none}
 .bandeau.gros{background-image:linear-gradient(to top,rgba(40,6,4,.75),rgba(40,6,4,0) 70%),url("bandeau-surprise.jpg")}
-.bandeau.jeu{background-image:linear-gradient(to top,rgba(4,14,28,.75),rgba(4,14,28,0) 70%),url("bandeau-jeu.jpg")}
+.bandeau.jeu{background-image:linear-gradient(to top,rgba(58,30,44,.75),rgba(58,30,44,0) 70%),url("bandeau-jeu.jpg")}
 .bandeau svg.deco{display:none}
 .bandeau svg.deco{position:absolute;right:18px;top:18px;width:90px;opacity:.85}
 .bandeau.img svg.deco{display:none}
@@ -192,8 +192,8 @@ header .horloge small{color:var(--bleu);text-shadow:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Écran d'accueil */
-#verrouGlobal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:linear-gradient(rgba(6,16,30,.15),rgba(6,16,30,.55)),url("accueil.jpg") center/cover,radial-gradient(ellipse at 50% 30%,#c98a9c,var(--nuit))}
+#verrouGlobal{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;padding:20px 20px 9vh;
+  background:linear-gradient(rgba(58,30,44,0) 30%,rgba(58,30,44,.82) 72%),url("accueil.jpg") center/cover,radial-gradient(ellipse at 50% 30%,#c98a9c,var(--nuit))}
 .boite{width:100%;max-width:360px;text-align:center}
 .boite h2{font:800 1.9rem Montserrat,sans-serif;color:var(--glace2);margin:10px 0 4px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .boite p{opacity:.9;font-size:.92rem;margin-bottom:18px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -730,6 +730,7 @@ function demarrer(){
 }
 document.getElementById('formMdp').onsubmit=e=>{e.preventDefault();const m=document.getElementById('mdp').value;if(m.trim())entrer(m,false)};
 // Code dans le lien : …/j24/#c=CODE (la partie après # n'est jamais envoyée au serveur)
+addEventListener('hashchange',()=>{if(/[#&]c=/.test(location.hash)) location.reload()});
 const codeLien=(()=>{const m=/[#&]c=([^&]+)/.exec(location.hash);try{return m?decodeURIComponent(m[1]):null}catch(e){return null}})();
 const memorise=lire('mdp',null);
 if(codeLien){document.getElementById('mdp').value=codeLien; entrer(codeLien,false)} else if(memorise) entrer(memorise,true);
