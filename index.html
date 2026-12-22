@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b1e33">
-<title>La vie ne se compte pas en années, mais en instants précieux.</title>
+<title>Cette année, prends la vie une maille à la fois</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon fill='%239fd3f0' points='0,90 38,22 55,48 70,12 100,90'/%3E%3Cpolygon fill='%23fff' points='70,12 61,30 70,26 79,31'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --nuit:#0b1e33; --bleu:#16395c; --bleu2:#1f4e7a; --bleu3:#245a88; --rouge:#b8322a; --rouge2:#d0453b;
-  --glace:#9fd3f0; --glace2:#dff1fb; --neige:#f6fafd; --gris:#5d7286;
+  --nuit:#3a1e2c; --bleu:#6e2f4f; --bleu2:#8c3f63; --bleu3:#a3527a; --rouge:#b8322a; --rouge2:#d0453b;
+  --glace:#f4c6cf; --glace2:#fbe8ec; --neige:#fffafa; --gris:#7d6670;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{font-family:Inter,system-ui,sans-serif;color:var(--neige);
-  background:#cfe6f6 url("fond.jpg") center bottom/cover fixed;overflow-x:hidden}
+  background:#f3e3df url("fond.jpg") center bottom/cover fixed;overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0) 40%);pointer-events:none;z-index:0}
 #neige{position:fixed;inset:0;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 120px;overflow:hidden}
@@ -49,9 +49,9 @@ h1{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.8rem,6.5v
 @keyframes volH{to{transform:rotateX(-90deg)}}
 @keyframes volB{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
 .horloge small{font:700 .8rem Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--glace2);text-shadow:0 1px 6px rgba(0,0,0,.6)}
-header .horloge small{color:#1f4e7a;text-shadow:none}
+header .horloge small{color:var(--bleu);text-shadow:none}
 @media (prefers-reduced-motion:reduce){.flipc.bascule .vh,.flipc.bascule .vb{animation:none}.flipc .vh,.flipc .vb{display:none}}
-.compte{display:inline-block;margin-top:14px;padding:6px 16px;border:0;border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;background:rgba(11,30,51,.7)}
+.compte{display:inline-block;margin-top:14px;padding:6px 16px;border:0;border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;background:rgba(110,47,79,.8)}
 .btnIndices{margin-top:10px;padding:7px 16px;border-radius:99px;border:2px solid var(--bleu);background:rgba(255,255,255,.8);color:var(--bleu);font:600 .82rem Inter,sans-serif;cursor:pointer}
 .btnIndices.on{background:var(--bleu);color:#fff}
 
@@ -59,19 +59,18 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 .grille{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(min-width:700px){.grille{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
 .case{position:relative;aspect-ratio:1/1.12;perspective:900px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fond{position:absolute;inset:16% 20% 8%;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#fff,var(--glace2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(11,30,51,.25)}
+.fond{position:absolute;inset:14% 14% 10%;border-radius:50%;overflow:hidden;background:linear-gradient(160deg,#fff,var(--glace2));display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 14px rgba(11,30,51,.25)}
 .fond svg{width:52%;opacity:.9}
 .porte{position:absolute;inset:0;transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1),filter .3s;
-  background:url("porte-autre.webp") center bottom/contain no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;filter:drop-shadow(0 6px 8px rgba(11,30,51,.35))}
-.case.t-media .porte{background-image:url("porte-media.webp")}
-.case.t-surprise .porte{background-image:url("porte-surprise.webp")}
+.porte>svg.pelote{position:absolute;left:6%;top:8%;width:88%;height:auto}
+.case.ouverte .porte{transform:translate(55%,25%) rotate(320deg) scale(.35)!important;opacity:0}
+.porte{transition:transform .9s cubic-bezier(.3,.7,.2,1),opacity .9s,filter .3s!important}
 .flocon{display:none}
-.num{position:relative;z-index:2;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.7rem,7vw,2.6rem);color:#fff;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.25);margin-top:22%;text-shadow:0 0 3px #0b1e33,0 2px 8px rgba(11,30,51,.8)}
+.num{position:relative;z-index:2;font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(1.7rem,7vw,2.6rem);color:#fff;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.18),0 3px 10px rgba(0,0,0,.25);margin-top:6%;text-shadow:0 0 3px #3a1e2c,0 2px 8px rgba(58,30,44,.8)}
 .poignee{display:none;position:absolute;right:9px;top:46%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .mini{position:relative;z-index:2;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#d7263d;background:#fff;border-radius:99px;padding:2px 7px;margin-top:-10%}
 .cadenas{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:13px;z-index:2;display:none}
-.case.ouverte .porte{transform:rotateY(-108deg)}
 .case:not(.ouverte) .fond{visibility:hidden}
 .indice{position:absolute;inset:0;background:var(--bleu);display:flex;align-items:center;justify-content:center}
 .indice img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:apparait .5s both}
@@ -190,7 +189,7 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 
 /* Écran d'accueil */
 #verrouGlobal{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:linear-gradient(rgba(6,16,30,.15),rgba(6,16,30,.55)),url("accueil.jpg") center/cover,radial-gradient(ellipse at 50% 30%,#2d5f8f,var(--nuit))}
+  background:linear-gradient(rgba(6,16,30,.15),rgba(6,16,30,.55)),url("accueil.jpg") center/cover,radial-gradient(ellipse at 50% 30%,#c98a9c,var(--nuit))}
 .boite{width:100%;max-width:360px;text-align:center}
 .boite h2{font:800 1.9rem Montserrat,sans-serif;color:var(--glace2);margin:10px 0 4px;text-shadow:0 2px 10px rgba(0,0,0,.5)}
 .boite p{opacity:.9;font-size:.92rem;margin-bottom:18px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
@@ -213,8 +212,8 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 <div id="verrouGlobal">
   <form class="boite" id="formMdp" autocomplete="off">
     <div class="horloge" id="horlogeAccueil" hidden role="timer" aria-live="polite"><div class="cartes"></div><small></small></div><div class="compte fete" id="feteAccueil" hidden></div>
-    <svg class="logo" viewBox="0 0 100 75"><polygon fill="#9fd3f0" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
-    <h2 class="citation">La vie ne se compte pas en années, mais en instants précieux.</h2>
+    <svg class="logo" viewBox="0 0 100 100"><path d="M86 78 C96 86 92 96 80 95 C70 94 66 99 58 97" fill="none" stroke="#f4c6cf" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="48" r="40" fill="#f4c6cf"/><g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"><path d="M14 36 C34 30 62 34 84 52"/><path d="M12 48 C34 42 62 48 86 64"/><path d="M16 62 C36 56 60 62 78 78"/><path d="M30 14 C26 36 30 62 46 86"/><path d="M42 9 C36 34 42 62 60 86"/><path d="M56 10 C50 32 56 56 74 76"/></g></svg>
+    <h2 class="citation">Cette année, prends la vie une maille à la fois</h2>
     <p>Un mot que toi seul connais ouvre le calendrier.</p>
     <input id="mdp" type="password" placeholder="Le mot secret" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
     <button class="btn clair" type="submit" id="btnEntrer">Entrer</button>
@@ -226,8 +225,8 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 <div class="wrap" id="appli" hidden>
   <header>
     <div class="horloge" id="horloge" hidden role="timer" aria-live="polite"><div class="cartes"></div><small></small></div><div class="compte fete" id="fete" hidden></div>
-    <svg class="logo" viewBox="0 0 100 75"><polygon fill="#1f4e7a" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/><polygon fill="#fff" points="38,12 31,24 38,21 45,25"/></svg>
-    <h1 id="titre" class="citation">La vie ne se compte pas en années, mais en instants précieux.</h1>
+    <svg class="logo" viewBox="0 0 100 100"><path d="M86 78 C96 86 92 96 80 95 C70 94 66 99 58 97" fill="none" stroke="#e58fa3" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="48" r="40" fill="#e58fa3"/><g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.4" stroke-linecap="round"><path d="M14 36 C34 30 62 34 84 52"/><path d="M12 48 C34 42 62 48 86 64"/><path d="M16 62 C36 56 60 62 78 78"/><path d="M30 14 C26 36 30 62 46 86"/><path d="M42 9 C36 34 42 62 60 86"/><path d="M56 10 C50 32 56 56 74 76"/></g></svg>
+    <h1 id="titre" class="citation">Cette année, prends la vie une maille à la fois</h1>
     <div class="sous" id="sous">Une case s'ouvre chaque jour à minuit</div>
     <div class="compte" id="compte"></div>
     <div><button type="button" class="btnIndices" id="btnIndices" hidden>Revoir les cases ouvertes</button></div>
@@ -240,7 +239,7 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 
 <div class="barre" id="barreTest" hidden>
   <span>Test · simuler le</span>
-  <input type="range" id="sim" min="0" max="24" value="0">
+  <input type="range" id="sim" min="0" max="19" value="0">
   <b id="simLib"></b>
   <button type="button" id="raz">Tout remettre à zéro</button>
 </div>
@@ -252,16 +251,18 @@ header .horloge small{color:#1f4e7a;text-shadow:none}
 <script>
 'use strict';
 /* ====== Réglages fixes ====== */
-const TYPES={surprise:'#d7263d',media:'#1f4e7a',autre:'#4a90c8'};
+const TYPES={surprise:'#d7263d',media:'#8c6bb1',autre:'#e58fa3'};
 const typeCase=d=>d.gros?'surprise':(d.media||d.carrousel)?'media':'autre';
 const svgPlay='<svg class="flocon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#1f4e7a"/><polygon points="10,7.5 17,12 10,16.5" fill="#fff"/></svg>';
-const ORDRE=[9,17,3,22,12,6,19,1,14,24,8,11,4,20,15,2,23,10,16,5,21,13,7,18]; // disposition mélangée
+const NB=19;                  // nombre de cases (du 1er au NB janvier)
+const ORDRE=[9,17,3,12,6,19,1,14,8,11,4,15,2,10,16,5,13,7,18]; // disposition mélangée
 const MOIS=0;                 // janvier
 const NOM_MOIS='janvier';
 const JS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
 const PREFIXE='jan-';
-const TITRE="La vie ne se compte pas en années, mais en instants précieux.";
-const ANNIV={an:2027,mois:0,jour:25};   // date de l'anniversaire (décompte)
+const TITRE="Cette année, prends la vie une maille à la fois";
+const ANNIV=null;   // date de l'événement du décompte, ex. {an:2027,mois:0,jour:25} ; null = horloge masquée
+const LIB_DECOMPTE="avant le prochain atelier tricot", LIB_JOUR_J="C'est le jour de l'atelier ! 🧶";
 const DELAI=3;                // jours minimum entre aujourd'hui et la case modifiable
 
 /* ====== Stockage local ====== */
@@ -335,6 +336,8 @@ function initMedia(m){
     b.disabled=true; b.textContent='Chargement…';
     const u=await media(m,p=>{b.textContent=p<0?'Préparation…':`Chargement… ${p} %`});
     if(!u){b.disabled=false; b.textContent='Réessayer'; toast('Lecture impossible : '+ERR_MEDIA,5000); return}
+    if(m.type==='application/pdf'){const a=document.createElement('a');a.href=u;a.download=m.nom||'document.pdf';document.body.appendChild(a);a.click();a.remove();
+      b.disabled=false;b.textContent=m.bouton||'Télécharger';z.insertAdjacentHTML('beforeend',`<p style="margin-top:8px"><a href="${u}" target="_blank" rel="noopener">Ouvrir le PDF</a></p>`);return}
     z.innerHTML=m.type.startsWith('video')?`<video controls playsinline src="${u}"></video>`:`<audio controls src="${u}"></audio>`;
     z.firstChild.play().catch(()=>{});
   };
@@ -345,6 +348,17 @@ function hydrater(zone){zone.querySelectorAll('img[data-img]').forEach(async el=
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const paragraphes=s=>String(s||'').split(/\r?\n+/).map(l=>l.trim()).filter(Boolean).map(l=>`<p>${esc(l)}</p>`).join('');
 const lienSur=u=>/^https?:\/\//i.test(u||'')?u:'';
+function svgPelote(c,n){
+  const id='g'+n;
+  return `<svg class="pelote" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="${c}" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>
+  <path d="M86 78 C96 86 92 96 80 95 C70 94 66 99 58 97" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="40" fill="${c}"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2.4" stroke-linecap="round">
+   <path d="M14 36 C34 30 62 34 84 52"/><path d="M12 48 C34 42 62 48 86 64"/><path d="M16 62 C36 56 60 62 78 78"/>
+   <path d="M30 14 C26 36 30 62 46 86"/><path d="M42 9 C36 34 42 62 60 86"/><path d="M56 10 C50 32 56 56 74 76"/>
+  </g><circle cx="48" cy="48" r="40" fill="url(#${id})"/></svg>`;
+}
+const svgCoeur=c=>`<svg viewBox="0 0 100 90"><path fill="${c}" d="M50 86 C20 62 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 62 50 86Z"/></svg>`;
 const svgMont=c=>`<svg viewBox="0 0 100 75"><polygon fill="${c}" points="0,75 38,12 55,38 70,2 100,75"/><polygon fill="#fff" points="70,2 61,20 70,16 79,21"/></svg>`;
 const svgFlocon=`<svg class="flocon" viewBox="0 0 24 24" fill="none" stroke="#1f4e7a" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>`;
 const svgCadenas=`<svg class="cadenas" viewBox="0 0 24 24" fill="none" stroke="#1f4e7a" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
@@ -366,8 +380,8 @@ function aujourdhui(){
 function jourReel(){
   const p=aujourdhui(), an=DONNEES.annee;
   if(p.year<an||(p.year===an&&p.month<MOIS+1)) return 0;
-  if(p.year>an||p.month>MOIS+1) return 24;
-  return Math.min(p.day,24);
+  if(p.year>an||p.month>MOIS+1) return NB;
+  return Math.min(p.day,NB);
 }
 let JOUR=0;
 const jourCourant=()=>DONNEES.test?JOUR:jourReel();
@@ -388,6 +402,7 @@ function carteHTML(ancien,nouveau){
     `<span class="vh"><b>${ancien}</b></span><span class="vb"><b>${nouveau}</b></span></span>`;
 }
 function majDecompte(){
+  if(!ANNIV){['horloge','horlogeAccueil','fete','feteAccueil'].forEach(id=>document.getElementById(id).hidden=true);return}
   const n=joursAnniv();
   if(n===dernierN) return;
   const avant=dernierN===null?n+1:dernierN; dernierN=n;
@@ -396,11 +411,11 @@ function majDecompte(){
     if(n>0){
       const nv=String(n).padStart(2,'0'), av=String(Math.max(avant,0)).padStart(nv.length,'0').slice(-nv.length);
       h.querySelector('.cartes').innerHTML=[...nv].map((c,i)=>carteHTML(av[i],c)).join('');
-      h.querySelector('small').textContent = n===1 ? "jour : c'est demain !" : "jours avant l'anniv'";
-      h.setAttribute('aria-label', n===1 ? "J-1 : c'est demain !" : `J-${n} avant l'anniv'`);
+      h.querySelector('small').textContent = n===1 ? "jour : c'est demain !" : "jours "+LIB_DECOMPTE;
+      h.setAttribute('aria-label', n===1 ? "J-1 : c'est demain !" : `J-${n} ${LIB_DECOMPTE}`);
       h.hidden=false; f.hidden=true;
     } else {
-      h.hidden=true; f.textContent="Joyeux anniversaire ! 🎉"; f.hidden=n!==0;
+      h.hidden=true; f.textContent=LIB_JOUR_J; f.hidden=n!==0;
     }
   });
 }
@@ -466,7 +481,7 @@ function dessinerAdmin(g){
     Une case se remplit ou se modifie jusqu'à ${DELAI} jours avant sa date ; après, elle est grisée.
     « Aperçu » montre ce qui est publié.</div><div class="adm" id="adm"></div>`;
   const z=g.querySelector('#adm');
-  for(let n=1;n<=24;n++){
+  for(let n=1;n<=NB;n++){
     const ok=joursAvant(n)>=DELAI, plein=remplie(n);
     const t=document.createElement('div');
     t.className=`tuile${plein?' pleine':''}${ok?'':' ferme'}`;
@@ -503,8 +518,8 @@ function dessiner(){
     const el=document.createElement('div');
     el.className=`case ${etat}${d.gros?' gros':''} t-${typeCase(d)}`;
     el.style.setProperty('--c',coul);
-    el.innerHTML=`<div class="fond">${svgMont(d.gros?'#d7263d':coul)}</div>
-      <div class="porte"><span class="num">${n}</span>${d.gros?'<span class="mini">surprise</span>':''}
+    el.innerHTML=`<div class="fond">${svgCoeur(d.gros?'#d7263d':coul)}</div>
+      <div class="porte">${svgPelote(coul,n)}<span class="num">${n}</span>${d.gros?'<span class="mini">surprise</span>':''}
       <span class="poignee"></span>${etat==='verrou'?svgCadenas:''}</div>`;
     if(INDICES&&etat==='ouverte'&&n<jour){
       const f=el.querySelector('.fond'), src=apercu(d);
@@ -514,9 +529,9 @@ function dessiner(){
     el.onclick=()=>clic(n,el);
     g.appendChild(el);
   });
-  const reste=24-jour;
+  const reste=NB-jour;
   document.getElementById('compte').textContent = jour===0 ? "Le calendrier s'ouvre le 1er janvier"
-    : reste===0 ? "Et demain, c'est le 25…" : `Encore ${reste} case${reste>1?'s':''} avant le 25`;
+    : reste===0 ? "Dernière case aujourd'hui" : `Encore ${reste} case${reste>1?'s':''} à découvrir`;
   if(DONNEES.test) document.getElementById('simLib').textContent = jour===0 ? "31 décembre" : `${jour} janvier`;
 }
 function clic(n,el){
@@ -540,7 +555,7 @@ function ouvrirCase(n){
       <div class="texte">${paragraphes(d.texte)}</div>
       ${htmlBon(d.bon)}
       ${d.photo?`<img class="grandephoto" alt="" data-img="${esc(d.photo)}">`:''}
-      ${d.media?`<div class="media" id="media"><button class="btn bleu" id="btnMedia">${d.media.type.startsWith('video')?'▶ Regarder':'▶ Écouter'}</button></div>`:''}
+      ${d.media?`<div class="media" id="media"><button class="btn bleu" id="btnMedia">${d.media.type==='application/pdf'?esc(d.media.bouton||'Télécharger'):d.media.type.startsWith('video')?'▶ Regarder':'▶ Écouter'}</button></div>`:''}
       ${d.carrousel?htmlCarrou(d.carrousel,d.portrait):''}
       ${d.quiz?'<div id="quiz"></div>':''}
       ${d.roue?'<div class="roue" id="roue"></div>':''}
@@ -590,16 +605,16 @@ function initRoue(R,n){
     cx.beginPath(); cx.arc(300,300,34,0,7); cx.fillStyle='#fff'; cx.fill(); cx.lineWidth=6; cx.strokeStyle='#1f4e7a'; cx.stroke();
   }
   const angleDe=i=>-(i+.5)*pas;               // angle qui met le secteur i sous la flèche
-  const cle='roue'+n, deja=ADMIN?null:lire(cle,null);
-  function fini(i){res.textContent=C[i]+(R.message?' — '+R.message:''); bt.hidden=true}
+  const cle='roue'+n, deja=(ADMIN||R.relance)?null:lire(cle,null);
+  function fini(i){res.textContent=C[i]+(R.message?' — '+R.message:''); if(R.relance){bt.disabled=false;bt.textContent='Relancer'} else bt.hidden=true}
   if(deja!==null&&deja<N){dessine(angleDe(deja)); fini(deja); return}
-  dessine(0);
+  let courant=0; dessine(0);
   bt.onclick=()=>{
     bt.disabled=true;
     const i=Number.isInteger(R.resultat)&&R.resultat>=0&&R.resultat<N?R.resultat:Math.floor(Math.random()*N);
-    const jitter=(Math.random()-.5)*pas*.6, fin=angleDe(i)+jitter-2*Math.PI*6, duree=matchMedia('(prefers-reduced-motion:reduce)').matches?10:4200, t0=performance.now();
-    (function anim(t){const k=Math.min(1,(t-t0)/duree), e=1-Math.pow(1-k,4); dessine(fin*e);
-      if(k<1) requestAnimationFrame(anim); else {fini(i); if(!ADMIN) ecrire(cle,i)}})(t0);
+    const depart=courant, jitter=(Math.random()-.5)*pas*.6, fin=angleDe(i)+jitter-2*Math.PI*6, duree=matchMedia('(prefers-reduced-motion:reduce)').matches?10:4200, t0=performance.now();
+    (function anim(t){const k=Math.min(1,(t-t0)/duree), e=1-Math.pow(1-k,4); courant=depart+(fin-depart)*e; dessine(courant);
+      if(k<1) requestAnimationFrame(anim); else {fini(i); if(!ADMIN&&!R.relance) ecrire(cle,i)}})(t0);
   };
 }
 
@@ -650,7 +665,9 @@ function initQuiz(Q,n){
     });
   }
   function fin(){
-    z.innerHTML=rail()+`<div class="final">${score} / ${N}</div>${Q.fin?`<div class="texte" style="text-align:center;margin-bottom:12px">${paragraphes(Q.fin)}</div>`:''}`+P.map(p=>lot(p,score>=p.s)).join('');
+    const M=Q.messages||{}, msg=M[score]??M[String(score)];
+    z.innerHTML=rail()+`<div class="final">${score} / ${N}</div>${msg?`<div class="final" style="font-size:1.4rem">${esc(msg)}</div>`:''}${Q.fin?`<div class="texte" style="text-align:center;margin-bottom:12px">${paragraphes(Q.fin)}</div>`:''}`+P.map(p=>lot(p,score>=p.s)).join('')+(Q.rejouer?'<button class="btn bleu" id="rejouer">Rejouer</button>':'');
+    const rj=document.getElementById('rejouer'); if(rj) rj.onclick=()=>{i=0;score=0;garder();question()};
   }
   question();
 }
